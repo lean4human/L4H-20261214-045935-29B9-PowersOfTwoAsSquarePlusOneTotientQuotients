@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-045935-29B9-PowersOfTwoAsSquarePlusOneTotientQuotients",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7d7e68d7d6e993655e8bed844bf4bf51cafeb187ff70f0c00a503030188fb599",
+      "source": {
+        "revision": "47284982bc4caf8b89edad1805cceb59a842612c",
+        "path": "README.md",
+        "sha256": "2afa98dd95e215a017674774ba4afaa3d279bad441710ebc2d48bdfedba977aa",
+        "authors": [
+          "Weilin Zhang",
+          "Fengyuan Chen",
+          "Hongjian Li",
+          "Pingzhi Yuan"
+        ],
+        "locator": "Section Three, page fifteen, the final question beginning “More specifically” under Question Three dot Two.",
+        "prior_credit": "Weilin Zhang, Fengyuan Chen, Hongjian Li, and Pingzhi Yuan posed this question in the first version of their preprint."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $w$, do there exist positive integers $m$ and $n$ such that\n\n$$2^w = \\frac{\\varphi(m^2+1)}{\\varphi(n^2)}.$$",
+          "title": "Powers of two as quotients of Euler totients of a square plus one and a square",
+          "value": "The question tests whether the quotient covers all powers of two with positive integer exponent when the numerator is the totient of a square plus one and the denominator is the totient of a square."
+        },
+        "zh": {
+          "statement": "对每个正整数 $w$，是否都存在正整数 $m$ 和 $n$，使得\n\n$$2^w = \\frac{\\varphi(m^2+1)}{\\varphi(n^2)}.$$",
+          "title": "用平方加一与平方的欧拉函数值之商表示二的幂",
+          "value": "这个子问考察在分子取平方加一的欧拉函数值、分母取平方的欧拉函数值时，能否覆盖指数为正整数的全部二的幂。"
+        }
+      }
+    }
+  }
 }
