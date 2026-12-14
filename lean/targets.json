@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7d7e68d7d6e993655e8bed844bf4bf51cafeb187ff70f0c00a503030188fb599",
-      "source": {
-        "revision": "47284982bc4caf8b89edad1805cceb59a842612c",
-        "path": "README.md",
-        "sha256": "2afa98dd95e215a017674774ba4afaa3d279bad441710ebc2d48bdfedba977aa",
-        "authors": [
-          "Weilin Zhang",
-          "Fengyuan Chen",
-          "Hongjian Li",
-          "Pingzhi Yuan"
-        ],
-        "locator": "Section Three, page fifteen, the final question beginning “More specifically” under Question Three dot Two.",
-        "prior_credit": "Weilin Zhang, Fengyuan Chen, Hongjian Li, and Pingzhi Yuan posed this question in the first version of their preprint."
-      },
       "reading": {
         "en": {
           "statement": "For every positive integer $w$, do there exist positive integers $m$ and $n$ such that\n\n$$2^w = \\frac{\\varphi(m^2+1)}{\\varphi(n^2)}.$$",
@@ -38,7 +23,46 @@
           "title": "用平方加一与平方的欧拉函数值之商表示二的幂",
           "value": "这个子问考察在分子取平方加一的欧拉函数值、分母取平方的欧拉函数值时，能否覆盖指数为正整数的全部二的幂。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "w = 0 及零见证均在原文的正整数定义域之外。m = 1 和 n = 1 属于允许取值，且 φ(1) = 1。示例 w = 2 取 m = 2、n = 1。",
+        "correspondence": {
+          "conclusion": "对每个符合条件的 w 都存在 m 和 n，使有理数等式 2ʷ = φ(m²+1)/φ(n²) 成立。",
+          "correspondence": "冻结 Target.lean 第 3–6 行给出闭合 Prop。第 4 行依次全称量化指数和存在量化两个见证。第 5 行将自然数欧拉函数值嵌入 ℚ，按有理数作除法。实际发布请求与冻结管理正文的英中陈述使用相同的量词和公式。KaTeX 0.19.1 对两份正文分别渲染 16 个公式，均无错误或警告。",
+          "definitions": "原文 N 为正整数集合。φ 在正整数上计数与自变量互素且不超过它的正整数。冻结 Lean 使用 ℕ、严格正性条件和 Nat.totient。",
+          "hypotheses": "w 必须为正，且各指数对应的 m、n 均须为正。前一段已经固定 t = −1、k = l = 1。代入后 m²+1 恒为正，n² 也因 n 正而为正。",
+          "reviewer": "site-review-6jaoQ5ugQzO8L3-LQP4kdeFxWa0_5i_q6i-4hW2rXGE",
+          "scope": "第 14 页问题 3.1 接续 Γ 中最大公因数为 2 的四元组讨论，问 ∀q ∈ ℚ₊，∃m,n ∈ ℕ₊，q = φ(m²)³/φ(n²)⁵。第 15 页问题 3.2 的首问给定任意非平方整数 t，问是否存在随 t 选择、对所有 q 通用的正整数 k、l，使每个 q ∈ ℚ₊ 都可由正整数 m、n 表为 φ(k(m²−t))/φ(ln²)，其中函数自变量须处于正整数定义域。中间的例问固定 t = −1、k = l = 1，仍对全部正有理数 q 全称。最后一个子问沿用固定参数，将左边限为指数为正整数的二的幂，构成本次冻结范围。",
+          "source_statement": "固定论文第 15 页问题 3.2 以 “More specifically” 开头的末问，见 source.txt 第 900–904 行。第 1 页的正整数与欧拉函数定义见第 28–29 行。"
+        },
+        "dependencies": "目标仅导入 Mathlib。论文定理 1.2 对应偏移 t = 1。固定上游提交 151c0ee11f92f0a002d8dd280aaff9240d1232ab 中 D5.S3.Arith.Factorization.ZhangTotientQuotient.result 解决 3.1，同文件的 representWithNestedSupport 加强了该题见证的素数支撑条件。本席给定的固定材料未提供 3.2 首问、中间例问或末问的完整证明或否证。",
+        "domains": "w、m、n 属于正整数。目标中幂指数和欧拉函数自变量使用 ℕ，左侧的底数与右侧的商使用 ℚ。分子与分母中的平方分别作用于 m 和 n，再在分子的平方上加一。",
+        "evidence": {
+          "audit_sha256": "3028ca7cd43e7a5bbc555dba84f1da9b33f4a060245baf9da7a8096b91d6d927",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1be8365a66e50d79115c9b4abd57f54f615373583eca5dc75d550cd84fe2dfdb"
+        },
+        "nonvacuity": "w = 1 时取 m = n = 2，得到 φ(5)/φ(4) = 4/2 = 2。n ≥ 1 蕴含 φ(n²) ≥ 1，因而冻结等式使用真正的非零分母。否证需要一个正指数，对全部正整数见证都失败。",
+        "preparer": "site-publication-47284982bc4caf8b89edad1805cceb59a842612c",
+        "reviewer": "site-review-6jaoQ5ugQzO8L3-LQP4kdeFxWa0_5i_q6i-4hW2rXGE",
+        "source_sha256": "2afa98dd95e215a017674774ba4afaa3d279bad441710ebc2d48bdfedba977aa",
+        "target_digest": "7d7e68d7d6e993655e8bed844bf4bf51cafeb187ff70f0c00a503030188fb599"
+      },
+      "source": {
+        "authors": [
+          "Weilin Zhang",
+          "Fengyuan Chen",
+          "Hongjian Li",
+          "Pingzhi Yuan"
+        ],
+        "locator": "Section Three, page fifteen, the final question beginning “More specifically” under Question Three dot Two.",
+        "path": "README.md",
+        "prior_credit": "Weilin Zhang, Fengyuan Chen, Hongjian Li, and Pingzhi Yuan posed this question in the first version of their preprint.",
+        "revision": "47284982bc4caf8b89edad1805cceb59a842612c",
+        "sha256": "2afa98dd95e215a017674774ba4afaa3d279bad441710ebc2d48bdfedba977aa"
+      },
+      "state": "ready",
+      "target_digest": "7d7e68d7d6e993655e8bed844bf4bf51cafeb187ff70f0c00a503030188fb599"
     }
   }
 }
