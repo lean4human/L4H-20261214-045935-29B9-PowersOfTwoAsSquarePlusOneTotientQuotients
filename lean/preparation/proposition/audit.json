@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "1 属于定义域，故 φ(1) = 1 可以用作分母。0 被排除。",
+      "clause": "positive-naturals-and-euler-totient",
+      "conclusion": "指数和见证的有效取值与原文一致。",
+      "definitions": "Nat.totient 在正整数参数上给出原文的欧拉函数值，之后嵌入有理数。",
+      "dependencies": "固定论文第 1 页，source.txt 第 28–29 行，及冻结 Target.lean 第 4–5 行所用 Mathlib 定义。",
+      "hypotheses": "0 < w、0 < m、0 < n 对应正整数约定。",
+      "nonvacuity": "正整数域含 1 和 2，且 φ(n²) 以与 n² 互素的 1 保证为正。",
+      "quantifiers": "原文第 1 页用正整数定义 N，并对每个正整数定义 φ。冻结目标的指数和见证均带严格正性。",
+      "scope_and_credit": "沿用四位作者在本文引言中的正整数记号和欧拉函数定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "包含最小正指数 1。w = 0 的表示不属于待证范围。",
+      "clause": "every-positive-exponent-has-positive-witnesses",
+      "conclusion": "每一个符合条件的指数都须有满足等式的正整数见证对。",
+      "definitions": "左侧 2ʷ 是以 2 为底、以正整数 w 为指数的幂。",
+      "dependencies": "固定论文第 15 页末问，source.txt 第 900–904 行，及冻结 Target.lean 第 4 行。",
+      "hypotheses": "冻结命题要求 w > 0，并将 m、n 的严格正性置于各自存在量词内。",
+      "nonvacuity": "w = 1 是有效输入，以 m = 2、n = 2 实现。仅有个别指数的见证不足以证明全称命题。",
+      "quantifiers": "先对 w 全称并限定 w > 0，再存在量化 m、n。见证可依赖 w。固定参数从上一句继承。",
+      "scope_and_credit": "对应四位作者提出的 3.2 末问，继承前一例问的 t = −1、k = l = 1。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 时分母等于 1。m = 1 时分子等于 φ(2) = 1，仍为定义域内的候选见证。",
+      "clause": "square-plus-one-totient-quotient",
+      "conclusion": "目标等式逐项匹配 PDF 的二的幂、分子与分母。英中正文以同一条 LaTeX 排版该等式。",
+      "definitions": "分子为 φ(m²+1)，分母为 φ(n²)，商取有理数值。平方是在取欧拉函数前计算。",
+      "dependencies": "固定论文第 15 页末问及其前一例问，source.txt 第 895–904 行，及冻结 Target.lean 第 5 行。",
+      "hypotheses": "在 m、n 均为正的条件下，m²+1 ≥ 2 且 n² ≥ 1。",
+      "nonvacuity": "φ(n²) 大于零，故有理数除法与原文相同。w = 2 时有 φ(5)/φ(1) = 4。",
+      "quantifiers": "等式位于每个 w 所对应的 m、n 存在量词内。",
+      "scope_and_credit": "对应四位作者提出的平方加一特例。3.1 的三次方、五次方及定理 1.2 的平方减一属于另列的结果。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1be8365a66e50d79115c9b4abd57f54f615373583eca5dc75d550cd84fe2dfdb",
+  "repository": "lean4human/L4H-20261214-045935-29B9-PowersOfTwoAsSquarePlusOneTotientQuotients",
+  "reviewer_operation": "site-review-6jaoQ5ugQzO8L3-LQP4kdeFxWa0_5i_q6i-4hW2rXGE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 第 1 页定义正整数与欧拉函数，第 14 页另列独立的 3.1，第 15 页以一般非平方偏移、固定参数下的所有正有理数、固定参数下的正指数二的幂三层提出 3.2。逐项核对 PDF 的上标、分式与文本版第 28–29、879–904 行。末问的变量域、量词次序、固定参数及等式均体现在冻结命题中，英中引文均准确指向这一末问。",
+  "source_digest": "2afa98dd95e215a017674774ba4afaa3d279bad441710ebc2d48bdfedba977aa",
+  "target_id": "proposition"
+}
